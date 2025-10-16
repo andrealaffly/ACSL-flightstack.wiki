@@ -3,7 +3,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/fslogo_dark_compressed.png">
     <source media="(prefers-color-scheme: light)" srcset="images/fslogo_light_compressed.png">
-    <img src="images/fslogo_light.png" alt="acsl-flightstack-logo" height="200">
+    <img src="images/fslogo_dark_compressed.png" alt="acsl-flightstack-logo" height="200">
   </picture>
 </p>
 
