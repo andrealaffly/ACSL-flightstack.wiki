@@ -1,6 +1,6 @@
 <!-- Logo for the flightstack -->
 <p align="center">
-  <img src="images/fslogo_dark_compressed.png" alt="acsl flightstack logo" height="120"/>
+  <img src="images/Logos/fslogo_dark_compressed.png" alt="acsl flightstack logo" height="120"/>
 </p>
 
 
@@ -42,7 +42,7 @@ Your contributions and insights are invaluable! Explore this wiki and the preloa
 ---
 
 <p align="center">
-  <img src="images/ACSL_Logo_2.png" alt="Virginia Tech ACSL Logo" height="60"/>
+  <img src="images/Logos/ACSL_Logo_2.png" alt="Virginia Tech ACSL Logo" height="60"/>
 </p>
 
 <p align="center">
