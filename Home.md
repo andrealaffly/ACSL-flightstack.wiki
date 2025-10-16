@@ -3,7 +3,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/fslogo_dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/fslogo_light.png">
-    <img src="images/fslogo_light.png" alt="UAV Sim PyChrono Logo" height="120">
+    <img src="images/fslogo_light.png" alt="ACSL FLIGHTSTACK LOGO" height="200">
   </picture>
 </p>
 
@@ -18,7 +18,7 @@
 
 <p align="center">
   <b>Welcome to the wiki of <a href="https://github.com/andrealaffly/UAV_Sim_PyChrono">ACSL-flightstack</a></b><br>
-  <em>PX4-compatible offboard flight stack designed for multi-rotor UAVs</em>
+  <em>A PX4-compatible offboard flight stack designed for multi-rotor UAVs</em>
 </p>
 
 ---
