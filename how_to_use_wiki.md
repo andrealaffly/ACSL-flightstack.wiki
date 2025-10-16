@@ -23,7 +23,7 @@ This guide provides a step-by-step process for setting up your system, including
 > [!CAUTION]
 > Negative potential consequences of an action.
 
-## Sequence:
+## Setup Sequence:
 
 1. **Setting up the ODroid**  
    Start by flashing your operating system onto the ODroid M1S. You may use either a graphical interface or a headless server setup.
@@ -39,8 +39,8 @@ This guide provides a step-by-step process for setting up your system, including
 
 5. ✈️✈️ FLY!
 
-> **WARNING**  
+> [!WARNING]
 > At this time, VIO-based sensor fusion is supported only in the [ACSL-Flightstack-Winged](https://github.com/andrealaffly/ACSL-flightstack-winged.git) codebase.
 
-> **NOTE**  
+> [!NOTE]
 > If you encounter issues not yet covered in the troubleshooting section, please report them on GitHub and share any solutions you discover.
