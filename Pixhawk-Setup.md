@@ -251,8 +251,6 @@ For additional configuration details, refer to the official [PX4 Flight Mode Set
 
 Proper configuration of actuators, ESCs, and motor outputs is critical to ensure correct motor direction, control responsiveness, and system safety. The following steps outline the general procedure using *QGroundControl*. Exact details may vary slightly depending on your platform configuration and vehicle type.
 
----
-
 ### 2.4.1 ⚙️ Actuator Setup
 
 In this step, the actuator outputs are assigned and tested.
@@ -310,13 +308,13 @@ You can find in‑depth details in the [PX4 ESCs and Motors Guide](https://docs.
 
 Parameters are present in *vehicle info-> Parameters* in the QGroundcontrol app as shown below
 
-![Go to Parameters Tab on QGroundcontrol](Images/Pixhawk_Parameters/parameters_px4.jpg)
+![Go to Parameters Tab on QGroundcontrol](images/Pixhawk_Parameters/parameters_px4.jpg)
 *[Figure 6](#figure-6): Go to Parameters Tab on QGroundcontrol*
 
 >[!TIP]
 > Please see the image below **if you are asked to reboot the Pixhawk** after a parameter is set
 >
->![How to Reboot Pixhawk](Images/Pixhawk_Parameters/reboot_option.png)
+>![How to Reboot Pixhawk](images/Pixhawk_Parameters/reboot_pixhawk.jpg)
 >
 > *[Figure 7](#figure-7): How to Reboot Pixhawk*
 
