@@ -2,9 +2,18 @@
 
 - [Home](Home)
 
-## 📦 Setup
-- [How to Use Wiki](how_to_use_wiki)
-- [Recommended Configuration and Parts](recommended_configuration_and_parts)
+## 📦 Setup Prerequisites
+- [How to Use Wiki](How-To-Use-Wiki)
+- [Recommended Configuration and Parts](Recommended-Configuration-And-Parts)
+
+## 🔧 Setup
+- [ODroid Setup](ODroid-Setup)
+- [Pixhawk Setup](Pixhawk-Setup)
+- [Troubleshooting](Troubleshooting)
+
+## 🛫 Flightstack Instructions
+- [ACSL Flightstack Guide](ACSL-Flightstack-Guide)
+- [ACSL Flightstack-Winged Guide](ACSL-Flightstack-Winged-Guide)
 
 ## 📑 Publications
 

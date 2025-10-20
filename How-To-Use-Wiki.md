@@ -26,7 +26,7 @@ This guide provides a step-by-step process for setting up your system, including
 ## Setup Sequence:
 
 1. **Setting up the ODroid**  
-   Start by flashing your operating system onto the ODroid M1S. You may use either a graphical interface or a headless server setup.
+   Start by flashing your operating system onto the ODroid M1S. Instructions are provided for the server based setup for speed and reliability.
 
 2. **Configuring the Pixhawk and Fusion Settings**  
    Prepare the Pixhawk according to your chosen sensor fusion method.
