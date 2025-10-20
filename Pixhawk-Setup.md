@@ -314,7 +314,7 @@ Parameters are present in *vehicle info-> Parameters* in the QGroundcontrol app 
 >[!TIP]
 > Please see the image below **if you are asked to reboot the Pixhawk** after a parameter is set
 >
->![How to Reboot Pixhawk](images/Pixhawk_Parameters/reboot_pixhawk.jpg)
+>![How to Reboot Pixhawk](images/Pixhawk_Parameters/reboot_option.png)
 >
 > *[Figure 7](#figure-7): How to Reboot Pixhawk*
 
