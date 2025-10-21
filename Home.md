@@ -13,7 +13,7 @@
 
 
 <p align="center">
-  <b>Welcome to the wiki of <a href="https://github.com/andrealaffly/UAV_Sim_PyChrono">ACSL-flightstack</a></b><br>
+  <b>Welcome to the wiki of <a href="https://github.com/andrealaffly/ACSL-flightstack">ACSL-flightstack</a></b><br>
   <em>A PX4-compatible offboard flight stack designed for multi-rotor UAVs</em>
 </p>
 
