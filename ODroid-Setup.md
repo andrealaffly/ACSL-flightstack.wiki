@@ -1,6 +1,6 @@
 # ODroid M1S Setup
 
-## 1. Flashing the OS to the ODroid M1S
+# 1. Flashing the OS to the ODroid M1S
 
 **Things you will need:**
 - USB A - Micro B OTG cable  
@@ -28,7 +28,7 @@
 5. Follow the normal flashing procedure, using the image from Step 4 to flash the mass storage device from Step 3.
 6. Once it is done flashing the new image onto the eMMC, disconnect power to the ODroid M1s and **only** then unplug the SD card. Your ODroid is now flashed.
 
-## 2. Configuration of OS image
+# 2. Configuration of OS image
 
 **Things you will need:**
 - Keyboard
@@ -75,7 +75,7 @@ A dialogue box will pop up with the various countries and time zones. Use the ar
 > Universal Time is now:  Fri May 16 17:32:35 UTC 2025.
 > ```
 
-# 2.2 Add user as superuser
+## 2.2 Add user as superuser
 
 Be sure to add yourself in the `tty` and `dialout` groups via usermod to avoid having to execute scripts as
 root.
@@ -94,7 +94,7 @@ sudo reboot now
 >[!TIP]
 > If the Odroid has trouble booting up, remove the power, disconnect the keyboard and WiFi module, and then reconnect the power. Once it has booted up, plug the keyboard and WiFi module back into their respective ports.
 
-# 2.3 Update the system packages
+## 2.3 Update the system packages
 
 Update the system using
 
@@ -110,7 +110,7 @@ sudo apt-get upgrade
 >[!NOTE]
 > If prompted enter the password and if there is a query that asks to "accept changes" input `y` using the keyboard and press the enter key. That should start the update.
 
-# 2.4 Install some necessary packages 
+## 2.4 Install some necessary packages 
 
 Update the repositories first
 
@@ -124,7 +124,7 @@ Install the following packages
 sudo apt-get install -y git nano libasio-dev usbutils linux-firmware dkms software-properties-common lsb-release build-essential make g++ gcc
 ```
 
-then after this is done, install the `linux-headers`.
+after this step is completed, install the `linux-headers`.
 
 ```bash
 sudo apt-get install linux-headers-$(uname -r)
@@ -164,7 +164,7 @@ sudo apt-get full-upgrade
 > 
 > **linux-headers-$(uname -r)**: Installs the Linux kernel header files for your current running kernel, which are required to compile kernel modules and interface properly with kernel APIs
 
-# 2.5 Set up the RTC circuit
+## 2.5 Set up the RTC circuit
 
 >[!WARNING]
 > Please setup the time by following the instructions in section [2.1](#21-setting-up-time) before proceeding with setting up the RTC clock. Furthermore, make sure the Ethernet cable is plugged in.
@@ -228,17 +228,17 @@ This will open up a file in nano. Scroll down all the way to the end and add the
 # Start RTC sync on bootup
 if [ -f /aafirstboot ]; then /aafirstboot start ; fi
 hwclock -s -f /dev/rtc0
-exit 0 # <------ Already there. do not copy this. Here to provide context.
+exit 0 # <------ Already there. Do not copy this. Here to provide context.
 ```
 
 >[!CAUTION]
 > Do not copy the ``exit 0`` in the previous code block into the ``/etc/rc.local`` file.
 
-The RTC is now set, shutdown the ODroid, remove the ethernet cable and the power, wait for a while (5 min should be good). Power it up again and ensure the time and date are correct.
+The RTC is now set, shut down the ODroid, remove the ethernet cable and the power, wait for a while (5 min should be good). Power it up again and ensure the time and date are correct.
 
-# 2.6 Installing CMake 3.26
+## 2.6 Installing CMake 3.26
 
-We need a vary particular version of CMake from Kitware, the maintainers of CMake, to have everything work well. Let's install it. Start with some pre-requisite packages:
+We need a very particular version of CMake from Kitware, the maintainers of CMake, to have everything work well. Let's install it. Start with some pre-requisite packages:
 
 ```bash
 sudo apt-get update
@@ -253,7 +253,7 @@ Get the Kitware key using `wget`
 wget https://apt.kitware.com/keys/kitware-archive-latest.asc
 ```
 
-Check the file is not empty:
+Check that the file is not empty:
 
 ```bash
 ls -lh kitware-archive-latest.asc
@@ -284,19 +284,19 @@ echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://ap
 sudo apt-get update
 ```
 
-Now, we can proceed to installation. List available CMake versions from Kitware's repository:
+Now, we can proceed to the installation. List available CMake versions from Kitware's repository:
 
 ```bash
 apt-cache policy cmake | grep 3.26.*
 ```
 
-This will check if CMake 3.26 is avialble. If it isn't available, you will have to build it from source, the instructions for which are in the troubleshooting section. We can now proceed to install `cmake-3.26` and `cmake-data-3.26` which is the dependency to have it all work.
+This will check if CMake 3.26 is available. If it isn't available, you will have to build it from source, the instructions for which are in the troubleshooting section. We can now proceed to install `cmake-3.26` and `cmake-data-3.26` which is the dependency to have it all work.
 
 ```bash
 sudo apt-get install cmake=3.26.* cmake-data=3.26.*
 ```
 
-Once, this is done, we need to pin these version in the apt-repository to prevent it from upgrading when we run package updates later on down the line
+Once this is done, we need to pin this version in the apt-repository to prevent it from upgrading when we run package updates later on down the line
 
 ```bash
 echo -e "Package: cmake\nPin: version 3.26*\nPin-Priority: 1001" | \
@@ -316,9 +316,9 @@ cmake --version
 
 It should output `cmake version 3.26.x`, here the x is the latest release of 3.26 and isn't important.
 
-# 2.7 Setup the Access Point
+## 2.7 Setup the Access Point
 
-First let's check if the Wifi Module is detected
+First, let's check if the Wi-Fi module is detected
 
 ```bash
 lsusb | grep "Realtek"
@@ -330,7 +330,7 @@ It should show you an output, then we need to make sure our kernel is running th
 sudo modprobe 8821cu
 ```
 
-**If** there is no output do the follwoing:
+**If** there is no output, do the following:
 
 ```bash
 echo 8821cu | sudo tee -a /etc/modules
@@ -349,7 +349,7 @@ Run the following to check if the module is loaded on reboot
 lsmod | grep 8821cu
 ```
 
-You wil get two lines with `8821cu` highlighted. Then you can check if the `wlan0` interface is up by typing in
+You will get two lines with `8821cu` highlighted. Then you can check if the `wlan0` interface is up by typing in
 
 ```bash
 ip a
@@ -361,7 +361,7 @@ It will show you the `wlan0` in `DOWN` state at the third line by default. Then 
 sudo nano /etc/systemd/system/wlan0-up.service
 ```
 
-Enter the followin code into the file and save and exit:
+Enter the following code into the file and save and exit:
 
 ```bash
 [Unit]
@@ -398,7 +398,7 @@ Then confirm it is up using
 ip a
 ```
 
-It will show you the `wlan0` in `UP` state at the third line. We can now finally start with getting the accesspoint installed. Install some pre-requisites. 
+It will show you the `wlan0` in `UP` state on the third line. We can now finally start with getting the access point installed. Install some prerequisites. 
 
 >[!NOTE]
 > Some of the necessary packages are installed in [section 2.4](#24-install-some-necessary-packages). If you didn't install them go back and do so.
@@ -454,7 +454,7 @@ sudo apt install -y dnsmasq
 > sudo systemctl start dnsmasq
 > ```
 >
-> Confrim it is running by typing int
+> Confirm it is running by typing int
 >
 > ```bash
 > sudo netstat -alnp | grep -w LISTEN
@@ -472,13 +472,13 @@ sudo apt install -y dnsmasq
 > nameserver 127.0.0.1
 > ```
 >
-> Then for connecting to the internet with a DHCP, create a file as follows
+> Then, for connecting to the internet with a DHCP, create a file as follows
 >
 > ```bash
 > sudo nano /etc/resolv.dnsmasq
 > ```
 >
-> Input and save the follwing int `resolv.dnsmasq`
+> Input and save the following int `resolv.dnsmasq`
 >
 > ```bash
 > nameserver 8.8.8.8
@@ -549,7 +549,7 @@ PASSPHRASE=odroid_hil_ap
 > Choose your SSID and password as you prefer. We recommend using "NameOfPlatform_ap" as the SSID. For example, I have the ODroid M1S in this example to work for HIL, so I chose the SSID "odroid_hil_ap." We also strongly recommend setting the password to be the same as the SSID.
 
 >[!CAUTION]
-> Make sure that both your SSID and PASSPHRASE are more than 6 characters in length. Else, the code will not create the accesspoint.
+> Make sure that both your SSID and PASSPHRASE are more than 6 characters in length. Otherwise, the code will not create the access point.
 
 You can now proceed to compile and install the access point
 
@@ -567,14 +567,14 @@ sudo create_ap --no-virt wlan0 eth0 odroid_hil_ap odroid_hil_ap
 >[!NOTE]
 > Make sure you enter the SSID and PASSPHRASE to the one you had in the `create_ap.conf` file
 
-This is will have the service running, to make it persistent, open another terminal instace by pressing `ctrl` + `alt` + `f2`. Put your login and password which are both `odroid` and then proceed to type in the following
+This will have the service running, to make it persistent, open another terminal instance by pressing `ctrl` + `alt` + `f2`. Put your login and password, which are both `odroid`, and then proceed to type in the following
 
 ```bash
 sudo systemctl enable create_ap
 sudo systemctl start create_ap
 ```
 
-Then reboo the system `sudo reboot now`, once you are logged back in, check if your accesspoint service is running
+Then reboot the system `sudo reboot now`, once you are logged back in, check if your access point service is running
 
 ```bash
 sudo systemctl status create_ap
@@ -589,7 +589,7 @@ It should look something like this
    Main PID: 383 (create_ap)
 ```
 
-You can now connect to the accesspoint like using it's name and password and login to the ODroid remotely using the following command
+You can now connect to the access point like using its name and password, and log in to the ODroid remotely using the following command
 
 ```bash
 ssh odroid@192.168.12.1
@@ -597,7 +597,7 @@ ssh odroid@192.168.12.1
 
 The password is `odroid`.
 
-# 2.8 USB-UART Communication and System Rule for Pixhawk
+## 2.8 USB-UART Communication and System Rule for Pixhawk
 
 In this section, we will focus on the communication protocol between the ODroid and the Pixhawk and the initial setup for the Wifi Module.
 
@@ -617,15 +617,15 @@ lsusb
 Now, all the USB devices connected to the ODroid will be displayed. 
 
 >[!IMPORTANT]
-> Make sure a "Realtek" wifi module device is present and a "FTDI" serial device are present. 
+> Make sure a "Realtek" wifi module device is present and a "FTDI" serial device is present. 
 
-Next, we need to check the status of serial communication kernel headers. Use the following command to list all the kernel headers for the USB devices connected.
+Next, we need to check the status of the serial communication kernel headers. Use the following command to list all the kernel headers for the USB devices connected.
 
 ```bash
 ls -al /dev/ttyUSB*
 ```
 
-This should display something similar to ``/dev/ttyUSB0`` on the terminal. the number ``0`` is ususally assigned to serial communication modules. If it is not present, we need to debug further.
+This should display something similar to ``/dev/ttyUSB0`` on the terminal. The number ``0`` is usually assigned to serial communication modules. If it is not present, we need to debug further.
 
 >[!TIP]
 > If ``/dev/ttyUSB0`` is not present, check if ``/dev/ttyACM0`` is present. If not, proceed to the next steps.
@@ -659,7 +659,7 @@ This should display something similar to ``/dev/ttyUSB0`` on the terminal. the n
 > ftdi_sio
 > ```
 >
-> Reboot the system and the modules should load automatically. After rebooting, ensure that the modules are running by typing in ``lsmod`` in the terminal.
+> Reboot the system, and the modules should load automatically. After rebooting, ensure that the modules are running by typing in ``lsmod`` in the terminal.
 
 To ensure robust and consistent serial communication between the **Pixhawk 6C** and the **ODroid M1S**, we will create a custom symlink for the FTDI-based UART connection. This avoids issues caused by changing device names (like `/dev/ttyUSB0`, `/dev/ttyUSB1`, etc.) each time you plug or reboot your system.
 
@@ -685,7 +685,7 @@ You should see an output similar to:
 Bus 005 Device 006: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
 ```
 
-From the above we need to single out the following component IDs
+From the above, we need to single out the following component IDs
 - `idVendor`: `0403`
 - `idProduct`: `6001`
 
@@ -723,7 +723,7 @@ You can now reference this path in your scripts or serial communication setups i
 
 # 2.9 Setting up UXRCE-DDS
 
-Clone the github repository
+Clone the GitHub repository
 
 ```bash
 git clone https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
@@ -758,16 +758,16 @@ Once installation is complete, refresh the linkers
 sudo ldconfig /usr/local/lib/
 ```
 
-# 2.10 Installing Boost 1.86
+## 2.10 Installing Boost 1.86
 
-Run the following commands to download and compile the latest version of boost
+Run the following commands to download and compile the latest version of Boost
 
 ```bash
 # Update the apt repo
 sudo apt-get update
 ```
 
-Install some pre-requisites
+Install some prerequisites
 ```bash 
 sudo apt install -y python3-dev autotools-dev libicu-dev libbz2-dev
 ```
@@ -1103,7 +1103,7 @@ sudo reboot
 
 ## 3.3 Setup ROS2 Humble  
 
-Make sure you have a locale which supports UTF-8. If you are in a minimal environment (such as a docker container), the locale may be something minimal like POSIX. We test with the following settings. However, it should be fine if you’re using a different UTF-8 supported locale.
+Make sure you have a locale that supports UTF-8. If you are in a minimal environment (such as a Docker container), the locale may be something minimal like POSIX. We test with the following settings. However, it should be fine if you’re using a different UTF-8 supported locale.
 
 ```bash
 locale  # check for UTF-8
@@ -1184,7 +1184,7 @@ rosdep install --from-paths src --ignore-src -y --skip-keys "fastcdr rti-connext
 >[!NOTE]
 > This part of the installation is **only applicable if you install the Server version of Ubuntu** onto the ODroid M1s.
 >
-> Before we build, we need to minimze the number of packages we are building, we don't need `rqt, rviz` and a few of the examples associated with them as this will be on the drone. Create a script in the root folder by doing the following.
+> Before we build, we need to minimize the number of packages we are building; we do not need `rqt, rviz`, and a few of the examples associated with them as this will be on the drone. Create a script in the root folder by doing the following.
 > ```bash
 > # Navigate to the root folder of the ros2 build repo
 > cd ~/ros2_humble/
@@ -1328,16 +1328,16 @@ rosdep install --from-paths src --ignore-src -y --skip-keys "fastcdr rti-connext
 > This should tell the compiler to ignore the packages we don't want in the next step. We can now build the code in the workspace
 
 
-Please follow the instruction in the above note if you have the server version of Ubuntu installed. We can now proceed to build `ros2 humble`.
+Please follow the instructions in the above note if you have the server version of Ubuntu installed. We can now proceed to build `ros2 humble`.
 
 ```bash
 cd ~/ros2_humble && colcon build --symlink-install
 ```
 
 >[!TIP]
-> if you are having trouble compiling all examples and this is preventing you from completing a successful build, you can use `COLCON_IGNORE` in the same manner as `CATKIN_IGNORE` to ignore the subtree or remove the folder from the workspace. Take for instance: you would like to avoid installing the large OpenCV library. Well, then simply run `touch COLCON_IGNORE` in the ``cam2image`` demo directory to leave it out of the build process.
+> if you are having trouble compiling all examples and this is preventing you from completing a successful build, you can use `COLCON_IGNORE` in the same manner as `CATKIN_IGNORE` to ignore the subtree or remove the folder from the workspace. Take, for instance, you would like to avoid installing the large OpenCV library. Well, then simply run `touch COLCON_IGNORE` in the ``cam2image`` demo directory to leave it out of the build process.
 
-Now, we don’t want to have to source the setup file every time we open a new shell, we can add the command to out shell startup script, this makes it easier while we ssh in:
+Now, we don’t want to have to source the setup file every time we open a new shell. We can add the command to our shell startup script, which makes it easier while we SSH in:
 
 >[!CAUTION]
 > Make it persistent **ONLY** if you are going to use ROS2 Humble and not any other distro of ROS2 on the ODroid.
@@ -1363,7 +1363,7 @@ ROS_DISTRO=humble
 
 Now, the bash shell will automatically source the packages for ROS2 Humble and we do not have to source it every time we try to do anything with ROS2 on the ODroid M1s. 
 
-# 4. Setup VIO Packages
+# 4. Set up VIO Packages
 
 Kernel `5.15.x` is the last supported kernel version for the **librealsense2** developer sdk. Therefore, before installation, run the following code in the terminal to verify that the kernel is the correct version.
 
@@ -1379,13 +1379,13 @@ If you followed the instructions in [section 1](#1-flashing-the-os-to-the-odroid
 >[!CAUTION]
 > The latest stable version of the development environment that supports the Intel RealSense T265 is **librealsense2 SDK v2.53.1**. Other versions are not compatible, so please ensure you download this specific version.
 
-Before proceeding further make sure the system is upto date and that we are on the latest stable version of the `15.5` kernel. Update the system and upgrade any necessary packages.
+Before proceeding further, make sure the system is up to date and that we are on the latest stable version of the `15.5` kernel. Update the system and upgrade any necessary packages.
 
 ```bash
 sudo apt-get -y update && sudo apt-get -y upgrade
 ```
 
-Now we need to clone the exact version of the firmware that supports both the **Intel Realsense T265** and **Intel Realsense D435i** cameras that are used at the lab.
+Now we need to clone the exact version of the firmware that supports both the **Intel Realsense T265** and **Intel Realsense D435i** cameras that are used in the lab.
 
 ```bash
 # go to the home directory
@@ -1413,7 +1413,7 @@ Now install some **distribution-specific packages**:
 sudo apt-get install libglfw3-dev libgl1-mesa-dev libglu1-mesa-dev at
 ```
 
-Now, run the Intel Realsense permissions script from the root directory.
+Now, run the Intel RealSense permissions script from the root directory.
 
 >[!CAUTION]
 > **Make sure** all the **cameras are disconnected** before proceeding.
@@ -1422,7 +1422,7 @@ Now, run the Intel Realsense permissions script from the root directory.
 # go to the root directory
 cd ~/librealsense
 
-# Run the permssions script
+# Run the permissions script
 sudo ./scripts/setup_udev_rules.sh
 ```
 
@@ -1445,7 +1445,7 @@ mkdir build && cd build
 cmake ../ -DFORCE_RSUSB_BACKEND=TRUE
 ```
 
-Recompile and install librealsense binaries:
+Recompile and install Librealsense binaries:
 
 ```bash
 sudo make uninstall && make clean && make -j8 && sudo make install
@@ -1453,9 +1453,9 @@ sudo make uninstall && make clean && make -j8 && sudo make install
 
 >[!NOTE]
 > The shared object will be installed in `/usr/local/lib`, header files in `/usr/local/include`.
-> The binary demos, tutorials and test files will be copied into `/usr/local/bin`.
+> The binary demos, tutorials, and test files will be copied into `/usr/local/bin`.
 
-Run the following command to refresh the object linker in linux
+Run the following command to refresh the object linker in Linux
 
 ```bash
 sudo ldconfig
