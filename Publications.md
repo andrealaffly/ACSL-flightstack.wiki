@@ -1,19 +1,24 @@
 ## 📑 Relevant journal and conference papers
 
-<!-- Commented this out for a template based on the pychorno wiki, so that it's easier for you edit Dr.Lafflitto - Giri.  -->
-
-<!-- **1.** [Adaptive control for hybrid dynamical systems with user-defined rate of convergence](https://lafflitto.com/Documents/LAfflitto_Two_Layer_Hybrid_MRAC.pdf)  
+**4.** Robust Two-Layer MRAC to Enforce Competing Constraints  
 M. Gramuglia, G. M. Kumar, and A. L'Afflitto  
-*Journal of the Franklin Institute*, Vol. 361, No. 9, Apr. 2024, pp. 106854
+IEEE Transactions on Automation Science and Engineering, Under review
 
 ---
 
-**2.** [Two-Layer Adaptive Funnel MRAC with Applications to the Control of Multi-Rotor UAVs](https://lafflitto.com/Documents/LAfflitto_RoMoCo_2024.pdf)  
-M. Gramuglia, G. M. Kumar, and A. L'Afflitto  
-*IEEE RoMoCo*, Poznań, Poland, July 2024
+**3.** A Hybrid Adaptive Control System for Arbitrary Ultimate Bounds with Applications to Multirotor UAVs  
+M. Gramuglia and A. L'Afflitto  
+IEEE Transactions on Control Systems Technology, Under review
 
 ---
 
-**3.** [A Hybrid Model Reference Adaptive Control System for Multi-Rotor Unmanned Aerial Vehicles](https://lafflitto.com/Documents/LAfflitto_X8_Hybrid_MRAC_Control_AIAA_Conference.pdf)  
+**2.** [An Open-Source Framework to Design, Tune, and Fly Nonlinear Control Systems for Autonomous UAVs](https://lafflitto.com/Documents/LAfflitto_Control_System_AIAA_Conference.pdf)  
+M. Gramuglia, G. M. Kumar, G. A. Orlando, and A. L'Afflitto  
+*AIAA SciTech Forum*, Orlando, FL, January 2025
+
+---
+
+**1.** [Potential and Challenges for a Certified Application of Model Reference Adaptive Control to Aerial Vehicles](https://lafflitto.com/Documents/LAfflitto_Potential_MRAC_Certification.pdf)  
 M. Gramuglia, G. M. Kumar, and A. L'Afflitto  
-*AIAA SciTech Forum*, Orlando, FL, January 2024 -->
+*IEEE Tech Defense*, November 2024
+
