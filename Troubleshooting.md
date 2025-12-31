@@ -2,7 +2,7 @@
 
 ## 1.1 USB Pendrives
 
-In the case that now USB pen-drives cannot be accessed anymore:
+In the case that USB pen-drives cannot be accessed anymore:
 
 Check if your user is a member of the `plugdev` group
 
@@ -16,11 +16,11 @@ If `plugdev` is not listed and you need to add your user to the `plugdev` group,
     sudo usermod -aG plugdev odroid
 ```
 
-This should solve the issue, and you should be able now to access USB pen-drives.
+This should solve the issue, and you should now be able to access USB pen drives.
 
 ## 1.2 Changing the kernel version
 
-If you are faced with an error during the installation process that requires you change the kernel version, please follow these instructions. Here, the example talks about setting the kernel version to ``5.15.0``. 
+If you are faced with an error during the installation process that requires you to change the kernel version, please follow these instructions. Here, the example talks about setting the kernel version to ``5.15.0``. 
 
 ```bash
 # Get the kernel version 
@@ -46,7 +46,7 @@ kernel_version='5.15.0'
 curl -sL https://raw.githubusercontent.com/pimlie/ubuntu-mainline-kernel.sh/master/ubuntu-mainline-kernel.sh | sudo bash -s -- -i "v$kernel_version"
 ```
 
-Now, we need to configure grub.
+Now, we need to configure GRUB.
 
 ```bash
 # Get the Grub entry name
@@ -79,13 +79,13 @@ uname -r
 
 ## 1.3 Boost-python
 
-After you have compiled and installed the boost libraries, go to the directory where you cloned boost libraries' repository
+After you have compiled and installed the boost libraries, go to the directory where you cloned the boost libraries' repository
 
 ```bash
 # Assuming you cloned it in the home folder
 cd ~/boost
 
-# Make sure python3 is installed but run the installation just in case
+# Make sure python3 is installed, but run the installation just in case
 sudo apt install python3-dev
 
 # Install numpy and scipy
@@ -108,7 +108,7 @@ sudo ldconfig
 ## 1.4 Installing CMake 3.26 from source
 
 >[!NOTE]
->To compile ``uXRCE``  in section about **Setting up UXRCE-DDS** in the ODroid Setup page, it is required to have CMake version 3.20 or above but not version 4.xx. This version is not hosted on the package manager for Ubuntu 20.04. Therefore, it must be installed directly from Kitware's stable repository.
+>To compile ``uXRCE``  in the section about **Setting up UXRCE-DDS** in the ODroid Setup page, it is required to have CMake version 3.20 or above, but not version 4.xx. This version is not hosted on the package manager for Ubuntu 20.04. Therefore, it must be installed directly from Kitware's stable repository.
 
 >[!CAUTION]
 > At the time of writing (05/14/2025), Kitware has moved on to CMake version 4.0.1, which drops support for some older CMake features. Therefore, we need to download CMake 3.26 and compile and install it from source.
@@ -120,7 +120,7 @@ cmake --version
 ```
 
 >[!NOTE]
-> - If you already have CMake installed on your ODroid M1s and it the correct version - 3.20 and above but not version 4.xx, you can skip the instructions in this section. 
+> - If you already have CMake installed on your ODroid M1s and it is the correct version - 3.20 and above, but not version 4.xx, you can skip the instructions in this section. 
 > - If CMake is not installed on your ODroid M1s, please proceed with the instructions in this section
 > - If your CMake version is not the one we are looking for, run the following commands in the terminal to purge this version and proceed with the instructions in this section.
 > ```bash
@@ -140,7 +140,7 @@ sudo apt install -y libgtk-3-dev build-essential gcc g++ pkg-config make hostapd
 Go to the [CMake download page](https://cmake.org/download/) and copy the link for the 3.26.x tar.gz source file. Then, on your ODROID:
 
 ```bash
-# Go to home director
+# Go to the home director
 cd ~
 
 # Download the tar file (here example given for v3.26)
@@ -148,7 +148,7 @@ wget https://github.com/Kitware/CMake/releases/download/v3.26.0/cmake-3.26.0.tar
 ```
 
 >[!NOTE]
-> The above link is for version 3.26.0, if you prefer other versions, go to the [CMake download page](https://cmake.org/download/) and grab the github link for the `tar.gz` file.
+> The above link is for version 3.26.0. If you prefer other versions, go to the [CMake download page](https://cmake.org/download/) and grab the GitHub link for the `tar.gz` file.
 
 **Extract the Files**
 
