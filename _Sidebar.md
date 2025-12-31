@@ -20,6 +20,8 @@
 - [Related Videos](videos)
 - [How to Cite this Work](how-to-cite-this-work)
 
+## 📜 Rationale
+- [Why A Control-Oriented Flight Stack](why_a_flight_stack)
 
 ## ⏳History and Fun Facts
 - [Milestones of this Simulator](history_of_simulator)
