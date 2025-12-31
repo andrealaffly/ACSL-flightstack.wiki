@@ -1,11 +1,9 @@
-## 🎬 Videos of applications of UAV_Sim_PyChrono
+## 🎬 Videos of applications of [ACSL-flightstack](https://github.com/andrealaffly/ACSL-flightstack)
 
-**2.** [High-fidelity PyChrono-based Simulator for UAVs -- Demo with flexible ropes](https://youtu.be/88CU5Hy-8uU)  
-M. Gramuglia and A. L'Afflitto  
-*AIAA SciTech*, January 2026
+**2.** [Robust Two-Layer MRAC to Enforce Competing Constraints](https://youtu.be/88CU5Hy-8uU)  
+M. Gramuglia, G. M. Kumar, and A. L'Afflitto
 
 ---
 
-**1.** [High-fidelity PyChrono-based Simulator for UAVs -- Demo with free payload](https://youtu.be/W3-wjkDwMqU)  
+**1.** [PX4-Compatible Offboard Flight Stack for Multi-Rotor UAVs](https://youtu.be/Ykjjg21iAm0)  
 M. Gramuglia. G. M. Kumar, and A. L'Afflitto  
-*International Workshop on Robot Motion and Control*, June 2024
