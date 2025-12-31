@@ -1,4 +1,4 @@
-# ODroid M1S Setup
+# ODroid M1S SetupSetting up UXRCE-DDS
 
 # 1. Flashing the OS to the ODroid M1S
 
@@ -721,7 +721,7 @@ After rebooting, the Pixhawk FTDI interface will now consistently appear as:
 
 You can now reference this path in your scripts or serial communication setups instead of using `/dev/ttyUSB0`, ensuring stability and avoiding conflicts.
 
-# 2.9 Setting up UXRCE-DDS
+## 2.9 Setting up UXRCE-DDS
 
 Clone the GitHub repository
 
