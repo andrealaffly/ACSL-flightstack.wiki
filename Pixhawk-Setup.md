@@ -1,16 +1,16 @@
 # Pixhawk Setup
 
-The pixhawk takes care of the low level control in the ACSL Ecosystem, namely, sensor fusion and controlling the motors. We recommend using Pixhawk 6C and for performance related issues. This section deals with flashing the latest [PX4-Autopilot firmware](https://px4.io/) onto the board and setting it up for three sensor fusion methods.
+The Pixhawk takes care of the low-level control in the ACSL Ecosystem, namely, sensor fusion and controlling the motors. We recommend using Pixhawk 6C for performance-related issues. This section deals with flashing the latest [PX4-Autopilot firmware](https://px4.io/) onto the board and setting it up for three sensor fusion methods.
 
-## 1. Compilng the Firmware
+# 1. Compiling the Firmware
 
-Before compiling the firmare, please setup the toolchain following the instructions [here](https://docs.px4.io/main/en/dev_setup/dev_env.html).
+Before compiling the firmware, please set up the toolchain following the instructions [here](https://docs.px4.io/main/en/dev_setup/dev_env.html).
 
 >[!NOTE]
-> Make sure you setup the toolchain for your specific operating system.
+> Make sure you set up the toolchain for your specific operating system.
 
 >[!TIP]
-> It is recommended to compile this on Ubuntu for a smooth process. Windows and MacOS have some idiosyncrasies that are best to avoid.
+> It is recommended to compile this on Ubuntu for a smooth process. Windows and macOS have some idiosyncrasies that are best to avoid.
 
 
 To compile the firmware, we need to clone the latest version from the [PX4-Autopilot Github](https://github.com/PX4/PX4-Autopilot).
@@ -26,7 +26,7 @@ git clone --recurse-submodules https://github.com/PX4/PX4-Autopilot.git
 > ```
 > It is recommended to roll back to `v1.15.4` if there are any issues.
 
-Once, the toolchain is setup and the repository is cloned, navigate to the root folder of the cloned repository
+Once the toolchain is set up and the repository is cloned, navigate to the root folder of the cloned repository
 
 ```bash
 cd <path-to-repo>/PX4-Autopilot
@@ -74,7 +74,7 @@ Finally, plug in the Pixhawk and upload the firmware to the Pixhawk by appending
 make px4_fmu-v6c_default upload
 ```
 
-A sucessful upload should give an output similar to this
+A successful upload should give an output similar to this
 
 ```bash
 Erase  : [====================] 100.0%
@@ -85,23 +85,23 @@ Rebooting.
 [100%] Built target upload
 ```
 
-# 2. Inital Setup
+# 2. Initial Setup
 
-This section desribes how to set up the Flight Controller (Pixhawk 6c) for use with drone. This initial setup section deals with setting up the type of vehicle or frame in [section 2.1](#21-setting-up-the-frame), setting up and claibrating the onboard imu in [section 2.2](#22-sensor-setup-and-calibration), setting up the radio with the kill-switch and the flight modes in [section 2.3](#23-radio-setup-and-flight-modes) and finally setting up the actuators and calibrating them in [section 2.4](#24-power-and-actuator-setup-and-calibration).
+This section describes how to set up the Flight Controller (Pixhawk 6c) for use with a UAV. This initial setup section deals with setting up the type of vehicle or frame in [section 2.1](#21-setting-up-the-frame), setting up and claibrating the onboard imu in [section 2.2](#22-sensor-setup-and-calibration), setting up the radio with the kill-switch and the flight modes in [section 2.3](#23-radio-setup-and-flight-modes) and finally setting up the actuators and calibrating them in [section 2.4](#24-power-and-actuator-setup-and-calibration).
 
 >[!NOTE]
-> Please note that the instructions in this section are provided for the QRBP (Quad Rotor Biplane). The isntructions for choosing a different frame are very similar. If a different frame is picked, the actuators should be configured to spin in that particular frame's orientation at the hardware level. Software switching of actuator direction of rotation is not receommended.
+> Please note that the instructions in this section are provided for the QRBP (Quad Rotor Biplane). The instructions for choosing a different frame are very similar. If a different frame is picked, the actuators should be configured to spin in that particular frame's orientation at the hardware level. Software switching of the actuator direction of rotation is not recommended.
 
 ## 2.1 Setting up the frame
 
 After successfully flashing the firmware onto your Pixhawk, you need to configure the airframe before proceeding with any further setup.
 
 1. **Connect the Pixhawk**  
-   Use a **USB‑C cable** to connect the Pixhawk to your groundstation.  
+   Use a **USB‑C cable** to connect the Pixhawk to your ground station.  
    If you just compiled and flashed the firmware, **disconnect and reconnect** the Pixhawk to ensure a clean connection.
 
 2. **Launch QGroundControl**  
-   Open **QGroundControl** on your groundstation while the Pixhawk is connected. The software should automatically detect the flight controller.
+   Open **QGroundControl** on your ground station while the Pixhawk is connected. The software should automatically detect the flight controller.
 
 3. **Follow the Airframe Setup Guide**  
    Once connected, follow the detailed instructions provided in the official PX4 documentation:  
@@ -224,7 +224,7 @@ PX4 supports assigning up to **six flight modes** using a single mode channel (t
 
 1. With the transmitter powered on, open *QGroundControl* and go to  
    **Vehicle Setup → Flight Modes**.
-2. Select the **Mode Channel** (usually Channel 5, 6, 7 or 8, depending on your radio).
+2. Select the **Mode Channel** (usually Channel 5, 6, 7, or 8, depending on your radio).
 3. Assign the modes as follows:
 
 | Mode Slot | Flight Mode | Description |
@@ -295,7 +295,7 @@ After configuration and calibration, validate the motor direction, order, and in
 3. Spin each motor individually to ensure:
    - The motor spins in the correct direction.
    - The motor order matches the frame diagram.
-4. Adjust wiring of the ESC if necessary, **do not** use sofware to switch the motor direction.
+4. Adjust wiring of the ESC if necessary, **do not** use software to switch the motor direction.
 
 > [!CAUTION]
 > If using DShot ESCs, motor direction can be reversed via software commands — do not use this feature for ACSL Flightstack setups. Always ensure correct motor direction through wiring.
@@ -306,7 +306,7 @@ You can find in‑depth details in the [PX4 ESCs and Motors Guide](https://docs.
 
 **After** setting up and calibrating the *sensors*, *actuators*, *radio*, *flight modes* and *battery*, we can proceed to set up the parameters.
 
-Parameters are present in *vehicle info-> Parameters* in the QGroundcontrol app as shown below
+Parameters are present in *vehicle info-> Parameters* in the QGroundcontrol app, as shown below
 
 ![Go to Parameters Tab on QGroundcontrol](images/Pixhawk_Parameters/parameters_px4.jpg)
 *[Figure 6](#figure-6): Go to Parameters Tab on QGroundcontrol*
@@ -343,9 +343,7 @@ To ensure proper operation in *Offboard mode* and set up communication with *ROS
 >[!WARNING]
 > After setting the `UXRCE_DDS_CFG` parameter, make sure to **reboot** the vehicle for changes to take effect.
 
-
-
-#### 3.1 MOCAP Configuration
+## 3.1 MOCAP Configuration
 
 **_PX4 EKF2 and Sensor Configuration for MOCAP-Sensor Fused Positioning_**
 
@@ -377,8 +375,7 @@ Use the following parameter settings to configure the PX4 system for mocap senso
 > [!NOTE]
 > **_Reference_** : [PX4 EKF2 Tuning Guide](https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html)
 
-
-#### 3.2 VIO Configuration
+## 3.2 VIO Configuration
 
 **_PX4 EKF2 and Sensor Configuration for VIO-Sensor Fused Positioning_**
 
@@ -410,8 +407,7 @@ Use the following parameter settings to configure the PX4 system for VIO sensor 
 > [!NOTE]
 > **_Reference_** : [PX4 EKF2 Tuning Guide](https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html)
 
-
-#### 3.3 RTK GPS Configuration
+## 3.3 RTK GPS Configuration
 
 **_PX4 EKF2 and Sensor Configuration for RTK-GPS Fused Positioning_**
 
