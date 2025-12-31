@@ -21,11 +21,25 @@
 
 # 🛫 Motivation
 
+This project aims to support the aerospace control community by providing an open-source framework for multi-rotor UAVs (uncrewed aerial vehicles) and **bridge the gap between control theory and its application to UAV control systems**.
+
+
 ---
 
 # 🧑‍🔬 About the Project
 
 The principal investigator of ACSL (Advanced Control Systems Lab) at Virginia Tech, Dr. L'Afflitto, champions the open sharing of research outcomes. Sometimes, peer-reviewed papers just aren't enough! This project is a step toward greater transparency and collaboration.
+
+---
+
+# ⭐🧩 Key features
+
+> A growing set of control systems, which includes
+
+* Proportional-integral-derivative control
+* Robust model reference adaptive control
+* Robust two-layer model reference adaptive control (https://lafflitto.com/Documents/LAfflitto_MRAC_Prescribed_Performance.pdf)
+* Robust funnel model reference adaptive control with variable constraints (https://lafflitto.com/Documents/LAfflitto_2026_AIAA_SciTech_Paper.pdf)
 
 ---
 
