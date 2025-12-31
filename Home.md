@@ -21,8 +21,9 @@
 
 # 🛫 Motivation
 
-This project aims to support the aerospace control community by providing an open-source framework for multi-rotor UAVs (uncrewed aerial vehicles) and **bridge the gap between control theory and its application to UAV control systems**.
+This project provides an open-source framework for multi-rotor UAVs (uncrewed aerial vehicles) and aims to **bridge the gap between control theory and its application to UAV control systems**.
 
+Sharing knowledge and reproducing results are at the heart of fundamental research. By providing a freeware open-source architecture, this project aims to support the aerospace controls community. 
 
 ---
 
@@ -40,6 +41,8 @@ The principal investigator of ACSL (Advanced Control Systems Lab) at Virginia Te
 * Robust model reference adaptive control
 * Robust two-layer model reference adaptive control (https://lafflitto.com/Documents/LAfflitto_MRAC_Prescribed_Performance.pdf)
 * Robust funnel model reference adaptive control with variable constraints (https://lafflitto.com/Documents/LAfflitto_2026_AIAA_SciTech_Paper.pdf)
+
+The linked [GitHub repository](https://github.com/andrealaffly/ACSL-flightstack-accessories) provides MATLAB codes to plot flight test results and shows flight test results obtained by applying this flight stack.
 
 ---
 
