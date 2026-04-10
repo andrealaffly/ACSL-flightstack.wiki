@@ -7,9 +7,8 @@
 - [Recommended Configuration and Parts](Recommended-Configuration-And-Parts)
 
 ## 🔧 User Manuals
-- [ODroid Setup](ODroid-Setup)
-- [Pixhawk Setup](Pixhawk-Setup)
-- [Troubleshooting](Troubleshooting)
+- [How to Setup Hardware and Software](instructions)
+- [How to Use the Flightstack](how-to-use-flightstack)
 
 ## 📑 Publications
 - [Related Publications](publications)
