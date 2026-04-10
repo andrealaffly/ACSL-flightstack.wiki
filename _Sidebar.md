@@ -17,7 +17,7 @@
 - [How to Cite this Work](how-to-cite-this-work)
 
 ## 📜 Rationale
-- [Why a Control-Oriented Flight Stack](Why-a-Control-Oriented-Flight-Stack)
+- [Why a Control-Oriented Flight Stack?](Why-a-Control‐Oriented-Flight‐Stack)
 ## ⏳History and Fun Facts
 - [Milestones of this Simulator](history_of_simulator)
 
