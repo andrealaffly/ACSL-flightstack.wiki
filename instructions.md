@@ -1,4 +1,17 @@
-# **Instructions for Flightstack Setup**
+# **Instructions for FlightStack Setup**
+
+This document provides instructions to set up the ACSL FlightStack.
+
+These instructions have been written for and tested under the following assumptions:
+
+- Onboard Computer: Odroid M1s
+- Flight Controller: Pixhawk 6c
+- Linux Version: Ubuntu 20.04
+- ROS2 Version: Foxy, Galactic
+- PX4 Firmware Version: V1.15.0
+- State estimation: Motion Capture (VICON) / RTK-GPS
+
+Improvements and extensions to alternative platforms and software infrastructures are welcome.
 
 ## Contents
 
